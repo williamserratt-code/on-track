@@ -16,3 +16,23 @@ body.guest #login{display:flex;align-items:center;justify-content:center;gap:12p
 .guest #login:disabled{opacity:.6}
 .guest #status{font-size:13px;margin:28px 0 0;min-height:34px;max-width:340px}
 header .mark{display:flex}
+
+body:not(.guest) .welcome{display:none}
+body:not(.guest) header{gap:10px;margin-bottom:20px}
+body:not(.guest) #appearance{background:transparent;border:0}
+body:not(.guest) header h1{font-size:clamp(21px,6vw,26px);letter-spacing:-.8px}
+body:not(.guest) header small{display:block;font-size:9px;letter-spacing:2px;margin-top:4px}
+#profile{position:relative;flex:none;--accent:#C4CBD4}
+#profile.pink{--accent:#E8A1BC}
+#avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;padding:0;background:var(--accent);color:#15181e;border:0;font-size:17px;font-weight:650}
+#profilePanel{position:absolute;z-index:10;right:0;top:calc(100% + 10px);width:min(232px,80vw);border:1px solid #83899940;border-radius:19px;background:#20242b;box-shadow:0 12px 38px #0004;padding:18px 18px 5px}
+html[data-theme="light"] #profilePanel{background:white}
+#profileName{display:block;font-size:16px;overflow-wrap:anywhere}
+#account{display:flex;align-items:center;gap:7px;font-size:13px;margin:5px 0 15px}
+#account:before{content:"";height:9px;width:9px;background:var(--accent);border-radius:50%}
+#logout{display:flex;align-items:center;gap:10px;width:100%;background:none;color:inherit;border:none;border-top:1px solid #83899940;border-radius:0;font-size:14px;min-height:48px;padding:0}
+@media(max-width:370px){
+ body:not(.guest) header{gap:5px}
+ body:not(.guest) header img{width:36px;height:36px}
+ body:not(.guest) header small{letter-spacing:1px;font-size:8px}
+}

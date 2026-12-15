@@ -31,6 +31,12 @@ async function start(){
  const n=++epoch
  stop?.(); role=null; owners.clear();render();tab(1)
  $('secure').hidden=document.querySelector('nav').hidden=true
+ showProfile(false)
+ $('profile').hidden=!user
+ $('profile').classList.remove('pink')
+ const name=user?.displayName?.trim()||user?.email?.split('@')[0]||''
+ $('avatar').textContent=Array.from(name)[0]?.toUpperCase()||''
+ $('profileName').textContent=name
  $('account').textContent=''
  document.body.classList.toggle('guest',!user)
  document.querySelector('header small').textContent=user?'TITANIUM EDITION':'TITANIUM'
@@ -44,6 +50,7 @@ async function start(){
  r='pink';await getDocFromServer(doc(db,'access',r))}
  if(n!==epoch)return
  role=r
+ $('profile').classList.toggle('pink',r==='pink')
  $('account').textContent=r==='silver'?'Prata Titanium':'Rosa Titanium'
  stop=onSnapshot(collection(db,'deposits'),{includeMetadataChanges:true},snap=>{
  if(n!==epoch||snap.metadata.hasPendingWrites)return
@@ -55,6 +62,17 @@ async function start(){
  }catch(e){if(n===epoch)statusMsg(e.code==='permission-denied'?'Conta não autorizada. Saia e escolha outra.':'Verifique sua conexão e entre novamente.')}
  })
 }
+function showProfile(open){
+ $('profilePanel').hidden=!open
+ $('avatar').setAttribute('aria-expanded',String(open))
+}
+$('avatar').onclick=()=>showProfile($('profilePanel').hidden)
+$('logout').onclick=()=>{showProfile(false);$('login').click()}
+document.addEventListener('click',e=>{if(!$('profile').contains(e.target))showProfile(false)})
+document.addEventListener('focusin',e=>{if(!$('profile').contains(e.target))showProfile(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('profilePanel').hidden){showProfile(false);$('avatar').focus()}
+})
 let auth,db
 start().catch(()=>statusMsg('Configuração indisponível. Reconecte e recarregue.'))
 async function change(list,remove=false){
