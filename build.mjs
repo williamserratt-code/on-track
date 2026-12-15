@@ -1,12 +1,15 @@
+import {makeIcons} from './icons.mjs'
 import fs from 'node:fs'
 
 fs.mkdirSync('public',{recursive:true})
 for(const file of ['icon.svg','apple-touch-icon.png','manifest.webmanifest'])
  fs.copyFileSync(file,'public/'+file)
+const icons=makeIcons()
 const original=fs.readFileSync('index.html','utf8')
 const split=original.lastIndexOf('<script>')
 const js=original.slice(split+8)
 const html=original.slice(0,split)
+ .replace('href="apple-touch-icon.png">','href="ascend-ios.png"><link rel="icon" type="image/png" sizes="48x48" href="ascend-tab.png">')
  .replace('</style>',fs.readFileSync('login.css','utf8')+'</style>')
  .replace('<body>','<body class="guest">')
  .replace('<img src="icon.svg" alt="">','<span class="mark"><img src="icon.svg" alt=""></span>')
@@ -53,5 +56,6 @@ for(const name of ['app','auth','firestore']){
 }
 fs.writeFileSync('public/app.js',code)
 fs.writeFileSync('public/sw.js', fs.readFileSync('sw.js','utf8')
- .replace('on-track-v3','titanium-v3').replace("['./',","['./firebase-app.js','./firebase-auth.js','./firebase-firestore.js','./app.js','./',")
+ .replace('on-track-v3','titanium-v4').replace("['./',","['./firebase-app.js','./firebase-auth.js','./firebase-firestore.js','./app.js','./',")
+ .replace("'./apple-touch-icon.png'",JSON.stringify(icons).slice(1,-1))
  .replace("if(e.request.method", "if(!ASSETS.some(a=>new URL(a,self.location.href).href===e.request.url)||e.request.method"))

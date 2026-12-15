@@ -5,7 +5,7 @@ html[data-theme="light"] body.guest{background:#f3f5f8}
 .guest header{margin:0;flex-direction:column;gap:clamp(24px,4.5svh,44px)}
 .guest #appearance{position:absolute;right:18px;top:calc(14px + env(safe-area-inset-top));background:transparent;border:none}
 .guest .mark{width:clamp(116px,21svh,166px);aspect-ratio:1;display:grid;place-items:center;position:relative}
-.guest .mark:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 98deg,#E8A1BC 74deg,transparent 74deg 180deg,#C4CBD4 180deg 254deg,transparent 254deg);box-shadow:inset 0 0 0 1px #939aaa40;-webkit-mask:radial-gradient(closest-side,transparent 95%,black 96%);mask:radial-gradient(closest-side,transparent 95%,black 96%)}
+header .mark:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 98deg,#E8A1BC 74deg,transparent 74deg 180deg,#C4CBD4 180deg 254deg,transparent 254deg);box-shadow:inset 0 0 0 1px #939aaa40;-webkit-mask:radial-gradient(closest-side,transparent 95%,black 96%);mask:radial-gradient(closest-side,transparent 95%,black 96%)}
 .guest header img{width:64%;height:auto}
 .guest h1{font-size:clamp(36px,6svh,46px);letter-spacing:-1.6px;line-height:1.15}
 .guest header small{display:block;margin-top:12px;letter-spacing:5px;font-size:12px;font-weight:600;padding-left:5px}
@@ -36,3 +36,8 @@ html[data-theme="light"] #profilePanel{background:white}
  body:not(.guest) header img{width:36px;height:36px}
  body:not(.guest) header small{letter-spacing:1px;font-size:8px}
 }
+
+body:not(.guest) header .mark{position:relative;display:grid;place-items:center;width:48px;height:48px;flex:none}
+body:not(.guest) header .mark img{width:64%;height:auto}
+body:not(.guest) header .mark:before{-webkit-mask:radial-gradient(closest-side,transparent 90%,black 94%);mask:radial-gradient(closest-side,transparent 90%,black 94%)}
+@media(max-width:370px){body:not(.guest) header .mark{width:40px;height:40px}}
