@@ -9,7 +9,7 @@ html[data-theme="light"] body.guest{background:#f3f5f8}
 .guest header img{width:64%;height:auto}
 .guest h1{font-size:clamp(36px,6svh,46px);letter-spacing:-1.6px;line-height:1.15}
 .guest header small{display:block;margin-top:12px;letter-spacing:5px;font-size:12px;font-weight:600;padding-left:5px}
-.guest .welcome{background:none;border:0;padding:0;margin:0;width:min(100%,348px)}
+body.guest .welcome.card{background:none;border:0;padding:0;margin:0;width:min(100%,348px)}
 .guest .intro{display:block;margin:clamp(30px,8svh,70px) 0;font-size:16px}
 body.guest #login{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:#fff;color:#20242b;border:1px solid #d5d9df;border-radius:16px;min-height:56px;font-size:16px;font-weight:600}
 .guest .google{display:block;width:21px;height:21px}
