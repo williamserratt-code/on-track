@@ -32,8 +32,10 @@ async function start(){
  stop?.(); role=null; owners.clear();render();tab(1)
  $('secure').hidden=document.querySelector('nav').hidden=true
  $('account').textContent=''
- $('login').textContent=user?'Sair':'Entrar com Google'
- statusMsg(user?'Verificando acesso…':'Entre com uma das contas autorizadas.')
+ document.body.classList.toggle('guest',!user)
+ document.querySelector('header small').textContent=user?'TITANIUM EDITION':'TITANIUM'
+ $('loginLabel').textContent=user?'Sair':'Entrar com Google'
+ statusMsg(user?'Verificando acesso…':'Acesso exclusivo do casal')
  if(!user)return
  try{
  let r='silver'
