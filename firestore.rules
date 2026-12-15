@@ -1,0 +1,20 @@
+rules_version = '2';
+// deposits/{amount} has one field, owner. access/{role} is a permission probe.
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function member(role) {
+   return request.auth != null && request.auth.token.email_verified == true
+    && request.auth.token.firebase.sign_in_provider == 'google.com'
+    && ((role == 'silver' && request.auth.token.email == '__SILVER__')
+     || (role == 'pink' && request.auth.token.email == '__PINK__'));
+  }
+  match /access/{role} { allow get: if member(role); }
+  match /deposits/{amount} {
+   allow read: if member('silver') || member('pink');
+   allow create: if amount.matches('([1-9]|[1-5][0-9]|60)0')
+    && request.resource.data.keys().hasOnly(['owner'])
+    && member(request.resource.data.owner);
+   allow delete: if member(resource.data.owner);
+  }
+ }
+}

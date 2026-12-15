@@ -1,0 +1,25 @@
+{
+  "name": "on-track",
+  "version": "1.0.0",
+  "description": "On Track - Titanium Edition",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npx -y firebase-tools@latest emulators:exec --project demo-on-track --only firestore \"node test.mjs\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/williamserratt-code/on-track.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/williamserratt-code/on-track/issues"
+  },
+  "homepage": "https://github.com/williamserratt-code/on-track#readme",
+  "dependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.1"
+  },
+  "private": true
+}
